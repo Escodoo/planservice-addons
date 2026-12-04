@@ -5,7 +5,7 @@
     "name": "Planservice Employer Cost Dashboard",
     "summary": "Dashboard Boardkit de custo previsto x realizado por obra, com botão "
     "no projeto que abre o dashboard filtrado nessa obra",
-    "version": "18.0.1.4.0",
+    "version": "18.0.1.5.0",
     "category": "Tools",
     "author": "Escodoo",
     "website": "https://github.com/Escodoo/planservice-addons",

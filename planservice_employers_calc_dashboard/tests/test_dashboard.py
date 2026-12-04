@@ -3,7 +3,7 @@
 
 import importlib.util
 import json
-from datetime import timedelta
+from datetime import date, timedelta
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
@@ -326,6 +326,69 @@ class TestCostDashboard(TransactionCase):
         self.assertEqual(len(self.dashboard.item_ids), 12, "sem duplicar")
         self.dashboard.unlink()
         migration.migrate(self.env.cr, "18.0.1.2.0")
+
+    def test_indirect_cost_reaches_monthly_chart_and_s_curve(self):
+        """Indireto no mês de competência entra no gráfico mensal e na curva S."""
+        project = self.env["project.project"].create(
+            {"name": "Obra indireta no gráfico", "privacy_visibility": "employees"}
+        )
+        monthly = self._item("Custo Realizado por mês")
+        curve = self._item("Curva S: previsto x realizado acumulado")
+
+        def monthly_total():
+            return sum(
+                sum(ds["data"]) for ds in monthly._get_chart_data({})["datasets"]
+            )
+
+        def curve_real_end():
+            # measures: planned_cost, real_cost -> o realizado é o 2º dataset
+            return curve._get_chart_data({})["datasets"][1]["data"][-1]
+
+        before_monthly = monthly_total()
+        before_curve = curve_real_end()
+        self.env["planservice.employer.indirect.cost"].create(
+            {
+                "project_id": project.id,
+                "name": "Viagem",
+                "amount": 2000.0,
+                "month": date(2026, 11, 1),
+            }
+        )
+        self.assertAlmostEqual(monthly_total() - before_monthly, 2000.0)
+        self.assertAlmostEqual(curve_real_end() - before_curve, 2000.0)
+
+    def test_migration_18_0_1_5_0_without_dashboard_is_noop(self):
+        """Sem o dashboard (xmlid ausente), a migração 18.0.1.5.0 não faz nada."""
+        path = file_path(
+            "planservice_employers_calc_dashboard/migrations/18.0.1.5.0/"
+            "post-migration.py"
+        )
+        spec = importlib.util.spec_from_file_location("dashboard_post_150_none", path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        self.dashboard.unlink()
+        migration.migrate(self.env.cr, "18.0.1.4.0")
+
+    def test_migration_groups_by_team_label(self):
+        """A migração 18.0.1.5.0 agrupa "por colaborador" pelo team_label."""
+        path = file_path(
+            "planservice_employers_calc_dashboard/migrations/18.0.1.5.0/"
+            "post-migration.py"
+        )
+        spec = importlib.util.spec_from_file_location("dashboard_post_150", path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        ir_fields = self.env["ir.model.fields"]
+        report = "planservice.employer.cost.project.report"
+        team_field = ir_fields._get(report, "team_label")
+        item = self._item("Previsto x realizado por colaborador")
+        # estado da 18.0.1.4.0
+        item.group_by_field_id = ir_fields._get(report, "employee_id")
+        migration.migrate(self.env.cr, None)
+        self.assertEqual(item.group_by_field_id.name, "employee_id", "fresh install")
+        for _run in range(2):
+            migration.migrate(self.env.cr, "18.0.1.4.0")
+            self.assertEqual(item.group_by_field_id, team_field)
 
     def test_migration_renames_actual_to_realizado(self):
         """A migração 18.0.1.4.0 troca "real" por "realizado" nos textos."""

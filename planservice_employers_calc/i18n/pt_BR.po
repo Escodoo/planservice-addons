@@ -31,8 +31,13 @@ msgid ""
 "Actual: date of the timesheet entry. Planned: each day of the task period; "
 "only business days carry cost, the others show zero."
 msgstr ""
-"Realizado: data do lançamento de horas. Previsto: cada dia do período da tarefa; "
-"só os dias úteis têm custo, os demais aparecem com zero."
+"Realizado: data do lançamento de horas. Previsto: cada dia do período da "
+"tarefa; só os dias úteis têm custo, os demais aparecem com zero."
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__amount
+msgid "Amount"
+msgstr "Valor"
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__baseline_date
@@ -48,10 +53,16 @@ msgstr "Empresas"
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__company_id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_report__company_id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_version__company_id
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__company_id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__company_id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_live__company_id
 msgid "Company"
 msgstr "Empresa"
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__month
+msgid "Competence month"
+msgstr "Mês de competência"
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__cost_deviation
@@ -67,12 +78,14 @@ msgstr "Histórico de custo"
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_version__create_uid
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__create_uid
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__create_uid
 msgid "Created by"
 msgstr "Criado por"
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_version__create_date
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__create_date
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__create_date
 msgid "Created on"
 msgstr "Criado em"
@@ -81,6 +94,7 @@ msgstr "Criado em"
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__currency_id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_report__currency_id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_version__currency_id
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__currency_id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__currency_id
 msgid "Currency"
 msgstr "Moeda"
@@ -105,13 +119,19 @@ msgstr ""
 #. module: planservice_employers_calc
 #: model:ir.model.fields,help:planservice_employers_calc.field_planservice_employer_cost_version__date_from_label
 msgid "Date this cost applies from, or 'Since always' for the first one."
-msgstr ""
+msgstr "Data a partir da qual este custo vale, ou 'Desde sempre' para o primeiro."
 "Data a partir da qual este custo vale, ou 'Desde sempre' para o primeiro."
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__name
+msgid "Description"
+msgstr "Descrição"
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__display_name
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_report__display_name
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_version__display_name
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__display_name
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__display_name
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_live__display_name
 msgid "Display Name"
@@ -202,14 +222,34 @@ msgstr ""
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_report__id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_version__id
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_live__id
 msgid "ID"
 msgstr "ID"
 
 #. module: planservice_employers_calc
+#: model:ir.model,name:planservice_employers_calc.model_planservice_employer_indirect_cost
+msgid "Indirect cost by project and competence month"
+msgstr "Custo indireto por projeto e mês de competência"
+
+#. module: planservice_employers_calc
+#. odoo-python
+#: code:addons/planservice_employers_calc/models/project_project.py:0
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_project_project__employer_indirect_cost_ids
+#: model_terms:ir.ui.view,arch_db:planservice_employers_calc.project_project_view_form_indirect_cost
+msgid "Indirect costs"
+msgstr "Custos indiretos"
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_project_project__employer_indirect_cost
+msgid "Indirect costs total"
+msgstr "Total de custos indiretos"
+
+#. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__project_id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_report__project_id
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__project_id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__project_id
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_live__project_id
 #: model_terms:ir.ui.view,arch_db:planservice_employers_calc.planservice_employer_cost_project_report_view_search
@@ -225,12 +265,14 @@ msgstr "ID da obra"
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_version__write_uid
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__write_uid
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__write_uid
 msgid "Last Updated by"
 msgstr "Última atualização por"
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_version__write_date
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__write_date
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__write_date
 msgid "Last Updated on"
 msgstr "Última atualização em"
@@ -265,10 +307,20 @@ msgid "Month"
 msgstr "Mês"
 
 #. module: planservice_employers_calc
+#: model:ir.model.fields,help:planservice_employers_calc.field_planservice_employer_indirect_cost__month
+msgid "Month the cost belongs to. Stored as the first day of the month."
+msgstr "Mês ao qual o custo pertence. Guardado como o primeiro dia do mês."
+
+#. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__monthly_cost
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_live__monthly_cost
 msgid "Monthly cost"
 msgstr "Custo mensal"
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,help:planservice_employers_calc.field_hr_employee__employer_monthly_total_cost
+msgid "Monthly cost of the team member (salary + benefits)."
+msgstr "Custo mensal do colaborador (salário + benefícios)."
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,help:planservice_employers_calc.field_hr_employee__employer_salary_benefits_cost
@@ -277,6 +329,19 @@ msgid ""
 msgstr ""
 "Valor mensal do salário mais benefícios. Uma alteração vale a partir do dia "
 "seguinte."
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,help:planservice_employers_calc.field_planservice_employer_cost_project_report__team_label
+msgid ""
+"Name of the team member, or 'Indirect costs' for indirect cost lines (which "
+"never carry a team member)."
+msgstr ""
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,help:planservice_employers_calc.field_planservice_employer_indirect_cost__employee_id
+msgid ""
+"Optional, for reference only. It does not change the cost of the person."
+msgstr ""
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__date_end
@@ -291,13 +356,18 @@ msgid "Period start"
 msgstr "Início do período"
 
 #. module: planservice_employers_calc
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__employee_id
+msgid "Person in charge"
+msgstr "Responsável"
+
+#. module: planservice_employers_calc
 #: model:ir.model.fields,help:planservice_employers_calc.field_project_project__employer_real_cost
 msgid ""
-"Personnel cost of the logged hours (salary and benefits prorated by the % "
-"of the day)."
+"Personnel cost of the logged hours (salary and benefits prorated by the % of "
+"the day)."
 msgstr ""
-"Custo de pessoal das horas lançadas (salário e benefícios rateados pela % "
-"do dia)."
+"Custo de pessoal das horas lançadas (salário e benefícios rateados pela % do "
+"dia)."
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__plan_monthly_hours
@@ -347,7 +417,7 @@ msgstr "Custo previsto travado em"
 #. module: planservice_employers_calc
 #: model:ir.model.fields,help:planservice_employers_calc.field_project_project__employer_cost_deviation
 msgid "Planned cost minus actual cost. Positive = spent less than planned."
-msgstr ""
+msgstr "Custo previsto menos custo realizado. Positivo = gastou menos que o previsto."
 "Custo previsto menos custo realizado. Positivo = gastou menos que o previsto."
 
 #. module: planservice_employers_calc
@@ -359,7 +429,7 @@ msgstr "Horas previstas"
 #. module: planservice_employers_calc
 #: model:ir.model.fields,help:planservice_employers_calc.field_planservice_employer_planned_live__allocated_hours
 msgid "Planned hours of the task for this assignee (split equally)."
-msgstr ""
+msgstr "Horas previstas da tarefa para este responsável (divididas igualmente)."
 "Horas previstas da tarefa para este responsável (divididas igualmente)."
 
 #. module: planservice_employers_calc
@@ -390,11 +460,6 @@ msgid "Salary + benefits (monthly)"
 msgstr "Salário + benefícios (mensal)"
 
 #. module: planservice_employers_calc
-#: model:ir.model.fields,help:planservice_employers_calc.field_hr_employee__employer_monthly_total_cost
-msgid "Monthly cost of the team member (salary + benefits)."
-msgstr "Custo mensal do colaborador (salário + benefícios)."
-
-#. module: planservice_employers_calc
 #: model:ir.model.fields,help:planservice_employers_calc.field_planservice_employer_cost_project_report__project_key
 msgid ""
 "Same value as Job site, as a number: allows exact filters in dashboards, "
@@ -408,6 +473,26 @@ msgstr ""
 #: code:addons/planservice_employers_calc/models/planservice_employer_cost_version.py:0
 msgid "Since always"
 msgstr "Desde sempre"
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_hr_employee__smart_search
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__smart_search
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_report__smart_search
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_version__smart_search
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_indirect_cost__smart_search
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_cost__smart_search
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_live__smart_search
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_project_project__smart_search
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_res_company__smart_search
+msgid "Smart Search"
+msgstr "Pesquisa inteligente"
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,help:planservice_employers_calc.field_project_project__employer_indirect_cost
+msgid ""
+"Sum of the indirect cost lines of the project. It is part of the actual "
+"cost, and the planned cost does not change with it."
+msgstr ""
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_report__task_id
@@ -450,6 +535,22 @@ msgid "Team member"
 msgstr "Colaborador"
 
 #. module: planservice_employers_calc
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__team_label
+msgid "Team member / category"
+msgstr "Colaborador / categoria"
+
+#. module: planservice_employers_calc
+#. odoo-python
+#: code:addons/planservice_employers_calc/models/planservice_employer_indirect_cost.py:0
+msgid "The competence month is required for indirect costs."
+msgstr "O mês de competência é obrigatório para os custos indiretos."
+
+#. module: planservice_employers_calc
+#: model:ir.model.constraint,message:planservice_employers_calc.constraint_planservice_employer_indirect_cost_amount_positive
+msgid "The indirect cost amount must be greater than zero."
+msgstr "O valor do custo indireto deve ser maior que zero."
+
+#. module: planservice_employers_calc
 #: model:ir.model.constraint,message:planservice_employers_calc.constraint_res_company_employer_plan_monthly_hours_positive
 msgid "The plan monthly hours must be greater than zero."
 msgstr "As horas mensais do plano devem ser maiores que zero."
@@ -473,7 +574,9 @@ msgstr "Este mês"
 #. module: planservice_employers_calc
 #: model_terms:ir.ui.view,arch_db:planservice_employers_calc.planservice_employer_cost_project_report_view_list
 #: model_terms:ir.ui.view,arch_db:planservice_employers_calc.planservice_employer_cost_report_view_list
+#: model_terms:ir.ui.view,arch_db:planservice_employers_calc.planservice_employer_indirect_cost_view_list
 #: model_terms:ir.ui.view,arch_db:planservice_employers_calc.planservice_employer_planned_cost_view_list
+#: model_terms:ir.ui.view,arch_db:planservice_employers_calc.project_project_view_form_indirect_cost
 msgid "Total"
 msgstr "Total"
 

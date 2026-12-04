@@ -5,7 +5,7 @@
     "name": "Planservice Employer Cost Calculation",
     "summary": "Demonstrativo do custo do colaborador por obra (projeto) "
     "com base nos lançamentos de horas",
-    "version": "18.0.1.4.0",
+    "version": "18.0.1.5.0",
     "category": "Tools",
     "author": "Escodoo",
     "website": "https://github.com/Escodoo/planservice-addons",
@@ -22,6 +22,7 @@
         "views/hr_employee_views.xml",
         "views/project_project_views.xml",
         "views/planservice_employer_planned_cost_views.xml",
+        "views/planservice_employer_indirect_cost_views.xml",
         "report/planservice_employer_cost_report_views.xml",
         "report/planservice_employer_cost_project_report_views.xml",
     ],

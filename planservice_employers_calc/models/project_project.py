@@ -6,6 +6,7 @@ from odoo import api, fields, models
 from .planservice_employer_planned_cost import BASELINE_WRITE_KEY
 
 EMPLOYER_SECTION_ID = "employer_extra_costs"
+INDIRECT_SECTION_ID = "employer_indirect_costs"
 
 
 class ProjectProject(models.Model):
@@ -58,15 +59,32 @@ class ProjectProject(models.Model):
         "has no employee, which are left out of the planned cost. Only while "
         "the plan is not locked.",
     )
+    employer_indirect_cost_ids = fields.One2many(
+        "planservice.employer.indirect.cost",
+        "project_id",
+        string="Indirect costs",
+        groups="hr_timesheet.group_timesheet_manager",
+        copy=False,
+    )
+    employer_indirect_cost = fields.Monetary(
+        string="Indirect costs total",
+        currency_field="currency_id",
+        compute="_compute_employer_costs",
+        groups="hr_timesheet.group_timesheet_manager",
+        help="Sum of the indirect cost lines of the project. It is part of the "
+        "actual cost, and the planned cost does not change with it.",
+    )
 
     def _get_profitability_labels(self):
         labels = super()._get_profitability_labels()
         labels[EMPLOYER_SECTION_ID] = self.env._("Employer costs (salary, benefits)")
+        labels[INDIRECT_SECTION_ID] = self.env._("Indirect costs")
         return labels
 
     def _get_profitability_sequence_per_invoice_type(self):
         sequences = super()._get_profitability_sequence_per_invoice_type()
         sequences[EMPLOYER_SECTION_ID] = 14
+        sequences[INDIRECT_SECTION_ID] = 15
         return sequences
 
     def _get_employer_extra_cost(self):
@@ -91,6 +109,23 @@ class ProjectProject(models.Model):
                 cost,
                 self.currency_id,
                 self.company_id,
+            )
+        return total
+
+    def _get_employer_indirect_cost(self):
+        """Total das linhas de custo indireto do projeto, na moeda do projeto.
+
+        Cada linha é convertida pela moeda da empresa para a moeda do projeto,
+        na data do mês de competência.
+        """
+        self.ensure_one()
+        total = 0.0
+        for line in self.sudo().employer_indirect_cost_ids:
+            total += line.currency_id._convert(
+                line.amount,
+                self.currency_id,
+                self.company_id,
+                line.month,
             )
         return total
 
@@ -133,14 +168,20 @@ class ProjectProject(models.Model):
         "task_ids.allocated_hours",
         "task_ids.user_ids",
         "employer_baseline_date",
+        "employer_indirect_cost_ids.amount",
+        "employer_indirect_cost_ids.month",
     )
     def _compute_employer_costs(self):
         # Os valores vêm de views SQL que leem outros modelos (versões de custo,
         # tarefas, lançamentos): grava as pendências antes de consultar.
         self.env.flush_all()
         for project in self:
-            real = project._get_employer_extra_cost()
+            personnel = project._get_employer_extra_cost()
+            indirect = project._get_employer_indirect_cost()
             planned, without_cost = project._get_employer_planned_cost()
+            project.employer_indirect_cost = indirect
+            # O real soma pessoal e indiretos; o previsto não muda com eles.
+            real = personnel + indirect
             project.employer_real_cost = real
             project.employer_planned_cost = planned
             project.employer_cost_deviation = planned - real
@@ -174,19 +215,22 @@ class ProjectProject(models.Model):
         items = super()._get_profitability_items(with_action)
         if not self.env.user.has_group("hr_timesheet.group_timesheet_manager"):
             return items
-        amount = self._get_employer_extra_cost()
-        if not amount:
-            return items
         costs = items["costs"]
-        costs["data"].append(
-            {
-                "id": EMPLOYER_SECTION_ID,
-                "sequence": self._get_profitability_sequence_per_invoice_type()[
-                    EMPLOYER_SECTION_ID
-                ],
-                "billed": -amount,
-                "to_bill": 0.0,
-            }
-        )
-        costs["total"]["billed"] -= amount
+        sequences = self._get_profitability_sequence_per_invoice_type()
+        # Seção de pessoal e seção de indiretos separadas: cada uma com o seu valor.
+        for section_id, amount in (
+            (EMPLOYER_SECTION_ID, self._get_employer_extra_cost()),
+            (INDIRECT_SECTION_ID, self._get_employer_indirect_cost()),
+        ):
+            if not amount:
+                continue
+            costs["data"].append(
+                {
+                    "id": section_id,
+                    "sequence": sequences[section_id],
+                    "billed": -amount,
+                    "to_bill": 0.0,
+                }
+            )
+            costs["total"]["billed"] -= amount
         return items

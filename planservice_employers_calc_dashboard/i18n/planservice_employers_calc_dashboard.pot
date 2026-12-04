@@ -19,13 +19,31 @@ msgid "<span class=\"o_stat_text\">Project cost</span>"
 msgstr ""
 
 #. module: planservice_employers_calc_dashboard
+#: model:ir.model,name:planservice_employers_calc_dashboard.model_boardkit_dashboard_item
+msgid "Boardkit Dashboard Item"
+msgstr ""
+
+#. module: planservice_employers_calc_dashboard
+#: model:ir.model.fields,field_description:planservice_employers_calc_dashboard.field_boardkit_dashboard_item__cumulative
+msgid "Cumulative"
+msgstr ""
+
+#. module: planservice_employers_calc_dashboard
 #: model:boardkit.dashboard,name:planservice_employers_calc_dashboard.dashboard_cost
+#: model:ir.ui.menu,name:planservice_employers_calc_dashboard.menu_dashboard_cost_project
 msgid "Custo de pessoal por obra"
 msgstr ""
 
 #. module: planservice_employers_calc_dashboard
 #: model:boardkit.dashboard,description:planservice_employers_calc_dashboard.dashboard_cost
-msgid "Custo previsto x real de pessoal por obra, rateado pela % do dia."
+msgid "Custo previsto x realizado de pessoal por obra, rateado pela % do dia."
+msgstr ""
+
+#. module: planservice_employers_calc_dashboard
+#: model:ir.model.fields,help:planservice_employers_calc_dashboard.field_boardkit_dashboard_item__cumulative
+msgid ""
+"Mostra cada série somando os grupos anteriores (ex.: curva S com o custo "
+"acumulado mês a mês). Os filtros do dashboard continuam valendo."
 msgstr ""
 
 #. module: planservice_employers_calc_dashboard
@@ -46,6 +64,7 @@ msgid "Project: %s"
 msgstr ""
 
 #. module: planservice_employers_calc_dashboard
+#: model:ir.model.fields,field_description:planservice_employers_calc_dashboard.field_boardkit_dashboard_item__smart_search
 #: model:ir.model.fields,field_description:planservice_employers_calc_dashboard.field_project_project__smart_search
 msgid "Smart Search"
 msgstr ""

@@ -8,3 +8,5 @@ from . import test_cost_baseline
 from . import test_leave_days
 
 from . import test_hide_hours
+
+from . import test_indirect_cost

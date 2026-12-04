@@ -32,6 +32,12 @@ class PlanserviceEmployerCostProjectReport(models.Model):
     planned_cost = fields.Monetary(string="Planned cost", readonly=True)
     real_cost = fields.Monetary(string="Actual cost", readonly=True)
     cost_deviation = fields.Monetary(string="Cost deviation", readonly=True)
+    team_label = fields.Char(
+        string="Team member / category",
+        readonly=True,
+        help="Name of the team member, or 'Indirect costs' for indirect cost "
+        "lines (which never carry a team member).",
+    )
 
     def init(self):
         """Fonte única para dashboards: previsto e real lado a lado.
@@ -156,10 +162,24 @@ class PlanserviceEmployerCostProjectReport(models.Model):
                         total_cost AS real_cost
                     FROM planservice_employer_cost_report
                 ),
+                indirect_rows AS (
+                    -- custo indireto: uma linha por lançamento, no mês de
+                    -- competência e sem colaborador (o responsável é só rótulo)
+                    SELECT
+                        ic.project_id,
+                        NULL::integer AS employee_id,
+                        ic.month AS date,
+                        0::float AS unit_amount,
+                        0::numeric AS planned_cost,
+                        ic.amount::numeric AS real_cost
+                    FROM planservice_employer_indirect_cost ic
+                ),
                 all_rows AS (
                     SELECT * FROM planned_rows
                     UNION ALL
                     SELECT * FROM real_rows
+                    UNION ALL
+                    SELECT * FROM indirect_rows
                 )
                 SELECT
                     ROW_NUMBER() OVER (
@@ -175,9 +195,14 @@ class PlanserviceEmployerCostProjectReport(models.Model):
                     ar.unit_amount AS unit_amount,
                     ar.planned_cost AS planned_cost,
                     ar.real_cost AS real_cost,
-                    ar.planned_cost - ar.real_cost AS cost_deviation
+                    ar.planned_cost - ar.real_cost AS cost_deviation,
+                    CASE
+                        WHEN ar.employee_id IS NULL THEN 'Indirect costs'
+                        ELSE emp.name
+                    END AS team_label
                 FROM all_rows ar
                 JOIN project_project p ON p.id = ar.project_id
+                LEFT JOIN hr_employee emp ON emp.id = ar.employee_id
                 LEFT JOIN res_company rc
                     ON rc.id = COALESCE(
                         p.company_id, (SELECT MIN(id) FROM res_company)

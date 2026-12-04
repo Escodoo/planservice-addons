@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="planservice_employer_indirect_cost_view_list" model="ir.ui.view">
+        <field name="name">planservice.employer.indirect.cost.list</field>
+        <field name="model">planservice.employer.indirect.cost</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="month" />
+                <field name="name" />
+                <field name="amount" sum="Total" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="employee_id" optional="show" />
+            </list>
+        </field>
+    </record>
+</odoo>
