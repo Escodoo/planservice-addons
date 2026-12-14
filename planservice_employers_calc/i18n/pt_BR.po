@@ -20,6 +20,11 @@ msgid "% of day"
 msgstr "% do dia"
 
 #. module: planservice_employers_calc
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__real_percentage
+msgid "Actual %"
+msgstr "% Realizada"
+
+#. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__real_cost
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_project_project__employer_real_cost
 msgid "Actual cost"
@@ -338,6 +343,11 @@ msgid ""
 msgstr ""
 
 #. module: planservice_employers_calc
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__is_non_working_day
+msgid "Non-working day"
+msgstr "Dia não útil"
+
+#. module: planservice_employers_calc
 #: model:ir.model.fields,help:planservice_employers_calc.field_planservice_employer_indirect_cost__employee_id
 msgid ""
 "Optional, for reference only. It does not change the cost of the person."
@@ -379,6 +389,11 @@ msgstr "Horas mensais do plano"
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_res_company__employer_plan_monthly_hours
 msgid "Plan monthly hours"
 msgstr "Horas mensais do plano"
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_project_report__planned_percentage
+msgid "Planned %"
+msgstr "% Prevista"
 
 #. module: planservice_employers_calc
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_planned_live__planned_cost
@@ -467,6 +482,16 @@ msgid ""
 msgstr ""
 "Mesmo valor de Obra, como número: permite filtros exatos nos dashboards, que "
 "só oferecem 'contém' para campos de projeto."
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,help:planservice_employers_calc.field_planservice_employer_cost_project_report__real_percentage
+msgid "Share of the working day logged in timesheets."
+msgstr "Parte do dia de trabalho lançada pelo colaborador."
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,help:planservice_employers_calc.field_planservice_employer_cost_project_report__planned_percentage
+msgid "Share of the working day planned for the team member. Zero when the team member has no monthly cost."
+msgstr "Parte do dia de trabalho prevista para o colaborador. Fica zerada quando ele não tem custo mensal."
 
 #. module: planservice_employers_calc
 #. odoo-python
@@ -605,3 +630,8 @@ msgstr "Vigente a partir de"
 #: model:ir.model.fields,field_description:planservice_employers_calc.field_planservice_employer_cost_version__date_from_label
 msgid "Validity"
 msgstr "Vigência"
+
+#. module: planservice_employers_calc
+#: model:ir.model.fields,help:planservice_employers_calc.field_planservice_employer_cost_project_report__is_non_working_day
+msgid "Weekend or public holiday in the working schedule of the team member."
+msgstr "Fim de semana ou feriado no calendário de trabalho do colaborador."

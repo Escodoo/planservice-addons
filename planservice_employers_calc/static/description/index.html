@@ -437,9 +437,14 @@ todos os dias úteis tem o custo mensal inteiro no mês, com 18, 20 ou
 plano × custo mensal do responsável (dividido entre os responsáveis).
 Tarefas sem responsável, ou com responsável sem colaborador, ficam
 fora e são sinalizadas.</li>
-<li>O previsto de cada tarefa é dividido pelos dias úteis do período dela
-(do início ao prazo). Assim, o previsto até uma data pode ser
-comparado com o real lançado até a mesma data.</li>
+<li>O previsto de cada mês segue a <strong>% planejada na matriz</strong> (ou o plano
+de horas ajustado à mão na tarefa): quem está com 20% num mês e 100%
+no outro tem um quinto do custo no primeiro. Nas demais tarefas, o
+previsto é dividido pelos dias úteis do período dela (do início ao
+prazo).</li>
+<li>Dentro do mês, o previsto é dividido pelos dias úteis. Assim, o
+previsto até uma data pode ser comparado com o real lançado até a
+mesma data.</li>
 <li>Enquanto o projeto está em “Pendente” (ou sem status), o previsto é
 calculado na hora, com o custo vigente hoje.</li>
 <li>Ao passar para “Em andamento”, o previsto é gravado na <strong>linha de
@@ -458,6 +463,12 @@ aparecem só no realizado e no desvio. Não há replanejamento.</li>
 <strong>Custo Realizado</strong> e <strong>Desvio de custo</strong> (previsto − realizado:
 positivo = gastou menos que o previsto), visíveis ao gerente de
 timesheet.</li>
+<li>Lista que abre a partir do dashboard de custo: uma linha por obra,
+colaborador e dia, com a <strong>% Prevista</strong> e a <strong>% Realizada</strong> do dia de
+trabalho ao lado dos custos. A % não tem total, porque é de cada dia.
+A % Prevista fica zerada quando o colaborador não tem custo mensal.
+Sábados, domingos e feriados aparecem em outra cor. Os feriados vêm de
+<strong>Folga &gt; Configuração &gt; Feriados</strong>.</li>
 <li>Painel de rentabilidade do projeto: linha “Custo de pessoal (salário,
 benefícios)”. O Odoo só exibe a seção Rentabilidade a usuários com o
 grupo <strong>Contabilidade analítica</strong>

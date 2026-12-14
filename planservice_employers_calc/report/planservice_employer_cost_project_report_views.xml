@@ -6,10 +6,17 @@
         <field name="name">planservice.employer.cost.project.report.list</field>
         <field name="model">planservice.employer.cost.project.report</field>
         <field name="arch" type="xml">
-            <list create="0" edit="0" delete="0">
+            <!-- sábado, domingo e feriado em outra cor -->
+            <list
+                create="0"
+                edit="0"
+                delete="0"
+                decoration-warning="is_non_working_day"
+            >
                 <field name="project_id" />
                 <field name="employee_id" />
                 <field name="date" />
+                <field name="is_non_working_day" column_invisible="1" />
                 <field name="currency_id" column_invisible="1" />
                 <field
                     name="unit_amount"
@@ -17,6 +24,8 @@
                     sum="Total"
                     widget="timesheet_uom"
                 />
+                <field name="planned_percentage" />
+                <field name="real_percentage" />
                 <field name="planned_cost" sum="Total" />
                 <field name="real_cost" sum="Total" />
                 <field name="cost_deviation" sum="Total" />

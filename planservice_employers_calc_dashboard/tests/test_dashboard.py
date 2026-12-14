@@ -4,11 +4,16 @@
 import importlib.util
 import json
 from datetime import date, timedelta
+from unittest.mock import patch
 
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import TransactionCase, freeze_time, tagged
 from odoo.tools.misc import file_path
+
+from odoo.addons.boardkit_dashboard.models.boardkit_dashboard_item import (
+    BoardkitDashboardItem,
+)
 
 from ..hooks import post_init_hook
 
@@ -289,9 +294,57 @@ class TestCostDashboard(TransactionCase):
                 month_set["data"], curve_set["data"], strict=True
             ):
                 running += value
+                if cumulative is None:
+                    self.assertFalse(value, "só mês futuro sem valor fica vazio")
+                    continue
                 self.assertAlmostEqual(cumulative, running, places=2)
-        planned = curve["datasets"][0]["data"]
+        planned = [v for v in curve["datasets"][0]["data"] if v is not None]
         self.assertEqual(planned, sorted(planned), "acumulado nunca diminui")
+
+    @freeze_time("2026-06-15 12:00:00")
+    def test_s_curve_stops_after_last_value_in_the_future(self):
+        """O realizado para no mês atual; zero no passado mantém a linha."""
+        item = self._item("Curva S: previsto x realizado acumulado")
+
+        def curve(**months):
+            drilldowns = [
+                [["date", ">=", f"2026-0{m}-01"], ["date", "<", f"2026-0{m + 1}-01"]]
+                for m in range(4, 9)
+            ]
+            payload = {
+                "type": "chart",
+                "labels": ["abr", "mai", "jun", "jul", "ago"],
+                "datasets": [
+                    {"label": name, "data": data, "drilldowns": drilldowns}
+                    for name, data in months.items()
+                ],
+            }
+            with patch.object(
+                BoardkitDashboardItem, "_get_chart_data", return_value=payload
+            ):
+                datasets = item._get_chart_data({})["datasets"]
+            return [dataset["data"] for dataset in datasets]
+
+        planned, real, stopped, late = curve(
+            planned=[10, 10, 10, 10, 10],
+            real=[5, 0, 5, 0, 0],
+            stopped=[5, 0, 0, 0, 0],
+            late=[5, 0, 0, 0, 7],
+        )
+        self.assertEqual(planned, [10, 20, 30, 40, 50])
+        self.assertEqual(real, [5, 5, 10, None, None])
+        self.assertEqual(stopped, [5, 5, 5, None, None])
+        self.assertEqual(late, [5, 5, 5, 5, 12], "valor futuro continua na linha")
+
+        # obra que ainda não começou: nenhum ponto
+        future = {"data": [0], "drilldowns": [[["date", ">=", "2026-07-01"]]]}
+        self.assertEqual(item._accumulate_dataset(future), [None])
+
+        # agrupado por algo que não é data, nenhum grupo é futuro
+        item.group_by_field_id = self.env["ir.model.fields"]._get(
+            REPORT_MODEL, "project_id"
+        )
+        self.assertEqual(curve(real=[5, 0, 5, 0, 0]), [[5, 5, 10, 10, 10]])
 
     def test_cumulative_is_exported(self):
         """A opção de acumulado entra no export/import do Boardkit."""
@@ -342,7 +395,8 @@ class TestCostDashboard(TransactionCase):
 
         def curve_real_end():
             # measures: planned_cost, real_cost -> o realizado é o 2º dataset
-            return curve._get_chart_data({})["datasets"][1]["data"][-1]
+            data = curve._get_chart_data({})["datasets"][1]["data"]
+            return [value for value in data if value is not None][-1]
 
         before_monthly = monthly_total()
         before_curve = curve_real_end()
