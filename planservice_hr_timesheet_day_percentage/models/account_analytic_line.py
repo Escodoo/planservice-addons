@@ -1,6 +1,8 @@
 # Copyright 2026 - TODAY, Marcel Savegnago <marcel.savegnago@escodoo.com.br>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from lxml import etree
+
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools.float_utils import float_compare, float_is_zero, float_round
@@ -11,7 +13,7 @@ class AccountAnalyticLine(models.Model):
     _inherit = "account.analytic.line"
 
     day_percentage = fields.Float(
-        string="Day %",
+        string="Actual %",
         compute="_compute_day_percentage",
         inverse="_inverse_day_percentage",
         store=True,
@@ -69,6 +71,36 @@ class AccountAnalyticLine(models.Model):
     @api.onchange("day_percentage")
     def _onchange_day_percentage(self):
         self._inverse_day_percentage()
+
+    @api.model
+    def _is_analytic_item_view(self, view):
+        """Se a view é dos itens analíticos, e não de lançamento de horas.
+
+        As duas usam este modelo. As dos itens analíticos vêm do módulo
+        ``analytic``, direto ou por herança.
+        """
+        while view.inherit_id:
+            view = view.inherit_id
+        return (view.xml_id or "").startswith("analytic.")
+
+    @api.model
+    def _get_view_postprocessed(self, view, arch, **options):
+        """Esconde a quantidade de horas nas views de lançamento.
+
+        Várias views do hr_timesheet e do portal mostram ``unit_amount``. Marcar os
+        nós depois do pós-processamento cobre todas. Os nós não são removidos:
+        condições da tela (ex.: ``decoration-danger="unit_amount > 24"``) precisam
+        do campo no arch. Nos itens analíticos, ``unit_amount`` é a quantidade e
+        continua visível.
+        """
+        arch, models = super()._get_view_postprocessed(view, arch, **options)
+        if self._is_analytic_item_view(view):
+            return arch, models
+        root = etree.fromstring(arch)
+        for node in root.xpath("//field[@name='unit_amount']"):
+            in_list = node.getparent().tag == "list"
+            node.set("column_invisible" if in_list else "invisible", "True")
+        return etree.tostring(root, encoding="unicode"), models
 
     @api.onchange("unit_amount", "employee_id")
     def _onchange_unit_amount_day_percentage(self):
