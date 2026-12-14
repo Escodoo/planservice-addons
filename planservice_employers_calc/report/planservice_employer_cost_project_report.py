@@ -26,9 +26,29 @@ class PlanserviceEmployerCostProjectReport(models.Model):
         help="Actual: date of the timesheet entry. Planned: each day of the "
         "task period; only business days carry cost, the others show zero.",
     )
+    is_non_working_day = fields.Boolean(
+        string="Non-working day",
+        readonly=True,
+        help="Weekend or public holiday in the working schedule of the team member.",
+    )
     company_id = fields.Many2one("res.company", readonly=True)
     currency_id = fields.Many2one("res.currency", readonly=True)
     unit_amount = fields.Float(string="Logged hours", readonly=True)
+    planned_percentage = fields.Float(
+        string="Planned %",
+        digits=(16, 2),
+        aggregator=None,
+        readonly=True,
+        help="Share of the working day planned for the team member. Zero when "
+        "the team member has no monthly cost.",
+    )
+    real_percentage = fields.Float(
+        string="Actual %",
+        digits=(16, 2),
+        aggregator=None,
+        readonly=True,
+        help="Share of the working day logged in timesheets.",
+    )
     planned_cost = fields.Monetary(string="Planned cost", readonly=True)
     real_cost = fields.Monetary(string="Actual cost", readonly=True)
     cost_deviation = fields.Monetary(string="Cost deviation", readonly=True)
@@ -42,7 +62,9 @@ class PlanserviceEmployerCostProjectReport(models.Model):
     def init(self):
         """Fonte única para dashboards: previsto e real lado a lado.
 
-        Duas famílias de linhas, somáveis entre si:
+        Uma linha por obra, colaborador e dia, com o previsto, o real e o desvio
+        do dia. Os custos indiretos ficam numa linha sem colaborador, no dia 1 do
+        mês de competência. Os valores vêm de duas fontes:
         - previsto: por tarefa, responsável e dia. Projeto com linha de base
           (planejamento travado) usa só a linha de base gravada
           (planservice.employer.planned.cost); os demais usam o previsto ao vivo
@@ -51,10 +73,19 @@ class PlanserviceEmployerCostProjectReport(models.Model):
           mês (date_start a date_end; seg-sex, sem feriados do calendário do
           colaborador); os demais dias do período aparecem com valor zero. Sem
           dia útil no período, o valor é dividido pelos dias corridos;
-        - real: uma linha por lançamento de horas, vinda do relatório de custo.
+        - real: a soma dos lançamentos de horas do dia, do relatório de custo.
         O desvio de cada linha é previsto - real (positivo = gastou menos que o
         previsto), então a soma por obra, colaborador ou período dá o desvio
         correto. Valores na moeda da empresa (sem conversão).
+
+        As porcentagens são do dia de trabalho do colaborador. A realizada vem dos
+        lançamentos. A prevista é o custo previsto do dia sobre o custo de um dia
+        inteiro (custo mensal / dias úteis do mês), com o custo mensal gravado na
+        linha de base quando ela existe. Não têm total: somar a % de dias
+        diferentes não faz sentido.
+
+        Dia não útil: sábado, domingo ou feriado do calendário do colaborador (senão
+        o da empresa), a mesma regra dos dias úteis do previsto.
         """
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(
@@ -73,7 +104,8 @@ class PlanserviceEmployerCostProjectReport(models.Model):
                             b.date_end,
                             (b.date + INTERVAL '1 month' - INTERVAL '1 day')::date
                         ) AS date_end,
-                        b.planned_cost::numeric AS planned_cost
+                        b.planned_cost::numeric AS planned_cost,
+                        b.monthly_cost::numeric AS monthly_cost
                     FROM planservice_employer_planned_cost b
                     UNION ALL
                     SELECT
@@ -81,7 +113,8 @@ class PlanserviceEmployerCostProjectReport(models.Model):
                         l.employee_id,
                         l.date_start,
                         l.date_end,
-                        l.planned_cost::numeric AS planned_cost
+                        l.planned_cost::numeric AS planned_cost,
+                        l.monthly_cost::numeric AS monthly_cost
                     FROM planservice_employer_planned_live l
                     JOIN project_project lp ON lp.id = l.project_id
                     WHERE lp.employer_baseline_date IS NULL
@@ -95,6 +128,7 @@ class PlanserviceEmployerCostProjectReport(models.Model):
                         pm.date_start,
                         pm.date_end,
                         pm.planned_cost,
+                        pm.monthly_cost,
                         COALESCE(emp.resource_calendar_id, comp.resource_calendar_id)
                             AS calendar_id
                     FROM planned_monthly pm
@@ -104,6 +138,27 @@ class PlanserviceEmployerCostProjectReport(models.Model):
                             p.company_id, (SELECT MIN(id) FROM res_company)
                         )
                     LEFT JOIN hr_employee emp ON emp.id = pm.employee_id
+                ),
+                month_business_days AS (
+                    -- dias úteis do mês inteiro, para o custo de um dia
+                    SELECT m.calendar_key, m.month_start, COUNT(*) AS days
+                    FROM (
+                        SELECT DISTINCT
+                            COALESCE(calendar_id, 0) AS calendar_key,
+                            date_trunc('month', date_start)::date AS month_start
+                        FROM planned_monthly_calendar
+                    ) m
+                    CROSS JOIN LATERAL generate_series(
+                        m.month_start::timestamp,
+                        m.month_start + INTERVAL '1 month' - INTERVAL '1 day',
+                        INTERVAL '1 day'
+                    ) AS d(day)
+                    LEFT JOIN leave_days_by_calendar ld
+                        ON ld.calendar_key = m.calendar_key
+                        AND ld.day = d.day::date
+                    WHERE EXTRACT(isodow FROM d.day) < 6
+                        AND ld.day IS NULL
+                    GROUP BY m.calendar_key, m.month_start
                 ),
                 planned_days_raw AS (
                     -- cada dia do período da linha, com flag de dia útil
@@ -141,16 +196,28 @@ class PlanserviceEmployerCostProjectReport(models.Model):
                         pc.employee_id,
                         pd.day AS date,
                         0::float AS unit_amount,
-                        CASE
+                        day_cost.amount AS planned_cost,
+                        0::numeric AS real_cost,
+                        COALESCE(
+                            day_cost.amount * mb.days
+                                / NULLIF(pc.monthly_cost, 0) * 100,
+                            0
+                        )::float AS planned_percentage,
+                        0::float AS real_percentage
+                    FROM planned_monthly_calendar pc
+                    JOIN planned_days pd ON pd.line_id = pc.line_id
+                    CROSS JOIN LATERAL (
+                        SELECT CASE
                             WHEN pd.business_days = 0
                                 THEN pc.planned_cost / pd.days
                             WHEN pd.is_business
                                 THEN pc.planned_cost / pd.business_days
                             ELSE 0
-                        END AS planned_cost,
-                        0::numeric AS real_cost
-                    FROM planned_monthly_calendar pc
-                    JOIN planned_days pd ON pd.line_id = pc.line_id
+                        END AS amount
+                    ) day_cost
+                    LEFT JOIN month_business_days mb
+                        ON mb.calendar_key = COALESCE(pc.calendar_id, 0)
+                        AND mb.month_start = date_trunc('month', pc.date_start)::date
                 ),
                 real_rows AS (
                     SELECT
@@ -159,7 +226,9 @@ class PlanserviceEmployerCostProjectReport(models.Model):
                         date,
                         unit_amount,
                         0::numeric AS planned_cost,
-                        total_cost AS real_cost
+                        total_cost AS real_cost,
+                        0::float AS planned_percentage,
+                        day_percentage::float AS real_percentage
                     FROM planservice_employer_cost_report
                 ),
                 indirect_rows AS (
@@ -171,7 +240,9 @@ class PlanserviceEmployerCostProjectReport(models.Model):
                         ic.month AS date,
                         0::float AS unit_amount,
                         0::numeric AS planned_cost,
-                        ic.amount::numeric AS real_cost
+                        ic.amount::numeric AS real_cost,
+                        0::float AS planned_percentage,
+                        0::float AS real_percentage
                     FROM planservice_employer_indirect_cost ic
                 ),
                 all_rows AS (
@@ -180,33 +251,60 @@ class PlanserviceEmployerCostProjectReport(models.Model):
                     SELECT * FROM real_rows
                     UNION ALL
                     SELECT * FROM indirect_rows
+                ),
+                day_rows AS (
+                    -- previsto e real do mesmo dia na mesma linha
+                    SELECT
+                        project_id,
+                        employee_id,
+                        date,
+                        SUM(unit_amount) AS unit_amount,
+                        SUM(planned_cost) AS planned_cost,
+                        SUM(real_cost) AS real_cost,
+                        SUM(planned_percentage) AS planned_percentage,
+                        SUM(real_percentage) AS real_percentage
+                    FROM all_rows
+                    GROUP BY project_id, employee_id, date
                 )
                 SELECT
                     ROW_NUMBER() OVER (
-                        ORDER BY ar.project_id, ar.employee_id, ar.date,
-                            ar.planned_cost, ar.real_cost
+                        ORDER BY dr.project_id, dr.employee_id, dr.date
                     ) AS id,
-                    ar.project_id AS project_id,
-                    ar.project_id AS project_key,
-                    ar.employee_id AS employee_id,
-                    ar.date AS date,
+                    dr.project_id AS project_id,
+                    dr.project_id AS project_key,
+                    dr.employee_id AS employee_id,
+                    dr.date AS date,
+                    (
+                        dr.employee_id IS NOT NULL
+                        AND (
+                            EXTRACT(isodow FROM dr.date) >= 6
+                            OR ld.day IS NOT NULL
+                        )
+                    ) AS is_non_working_day,
                     rc.id AS company_id,
                     rc.currency_id AS currency_id,
-                    ar.unit_amount AS unit_amount,
-                    ar.planned_cost AS planned_cost,
-                    ar.real_cost AS real_cost,
-                    ar.planned_cost - ar.real_cost AS cost_deviation,
+                    dr.unit_amount AS unit_amount,
+                    dr.planned_percentage AS planned_percentage,
+                    dr.real_percentage AS real_percentage,
+                    dr.planned_cost AS planned_cost,
+                    dr.real_cost AS real_cost,
+                    dr.planned_cost - dr.real_cost AS cost_deviation,
                     CASE
-                        WHEN ar.employee_id IS NULL THEN 'Indirect costs'
+                        WHEN dr.employee_id IS NULL THEN 'Indirect costs'
                         ELSE emp.name
                     END AS team_label
-                FROM all_rows ar
-                JOIN project_project p ON p.id = ar.project_id
-                LEFT JOIN hr_employee emp ON emp.id = ar.employee_id
+                FROM day_rows dr
+                JOIN project_project p ON p.id = dr.project_id
+                LEFT JOIN hr_employee emp ON emp.id = dr.employee_id
                 LEFT JOIN res_company rc
                     ON rc.id = COALESCE(
                         p.company_id, (SELECT MIN(id) FROM res_company)
                     )
+                LEFT JOIN leave_days_by_calendar ld
+                    ON ld.calendar_key = COALESCE(
+                        emp.resource_calendar_id, rc.resource_calendar_id, 0
+                    )
+                    AND ld.day = dr.date
             )
             """,
                 table=SQL.identifier(self._table),

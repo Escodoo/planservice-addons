@@ -175,3 +175,39 @@ class TestLeaveDays(TransactionCase):
             dias_uteis = self._uteis_do_mes(afastamentos)
             self.assertAlmostEqual(previsto_do_dia, 10000.0 / dias_uteis, places=2)
             self.assertAlmostEqual(real_do_dia, 10000.0 / dias_uteis, places=2)
+
+    def test_report_flags_non_working_days(self):
+        """Fim de semana e feriado do calendário da pessoa são dias não úteis."""
+        ana = self._employee("Ana", self.cal_a)
+        bia = self._employee("Bia", self.cal_b)
+        project = self.env["project.project"].create(
+            {"name": "Dias não úteis", "privacy_visibility": "employees"}
+        )
+        for employee, login in ((ana, "ana.off@test.com"), (bia, "bia.off@test.com")):
+            user = self._link_user(employee, login)
+            self._dated_task(project, user, date(2026, 11, 16), date(2026, 11, 22))
+        # custo indireto em 01/11/2026, um domingo: não é dia de trabalho de ninguém
+        self.env["planservice.employer.indirect.cost"].create(
+            {
+                "project_id": project.id,
+                "name": "Aluguel",
+                "amount": 500.0,
+                "month": date(2026, 11, 1),
+            }
+        )
+        self.env.flush_all()
+        rows = self.env["planservice.employer.cost.project.report"].search(
+            [("project_id", "=", project.id)]
+        )
+        days_off = {
+            employee: rows.filtered(
+                lambda r, e=employee: r.employee_id == e and r.is_non_working_day
+            ).mapped("date")
+            for employee in (ana, bia)
+        }
+        weekend = [date(2026, 11, 21), date(2026, 11, 22)]
+        self.assertEqual(sorted(days_off[ana]), [date(2026, 11, 18), *weekend])
+        self.assertEqual(sorted(days_off[bia]), weekend)
+        indirect = rows.filtered(lambda r: not r.employee_id)
+        self.assertEqual(len(indirect), 1)
+        self.assertFalse(indirect.is_non_working_day)

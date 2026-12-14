@@ -108,15 +108,20 @@ class PlanserviceEmployerPlannedLive(models.Model):
         return "COALESCE(p.date_start, t.create_date::date)"
 
     def init(self):
-        """Previsto por tarefa e responsável, distribuído pelos dias úteis da tarefa.
+        """Previsto por tarefa e responsável, distribuído pelos meses da tarefa.
 
         custo = horas previstas / nº de responsáveis / horas mensais do plano x
         custo mensal total do colaborador vigente hoje (versão de custo).
-        O custo é dividido pelos dias úteis do período da tarefa (início até o
-        prazo; seg-sex sem feriados do calendário do colaborador). Cada mês fica
-        com a parte dos dias úteis que caem nele; mês sem dia útil da tarefa não
-        gera linha. Tarefa sem nenhum dia útil (ex.: só fim de semana) usa os
-        dias corridos, para o custo não sumir.
+        Com plano mensal definido por alguém (tarefa gerada pela matriz do projeto
+        ou plano de horas ajustado à mão), cada mês fica com a parte das horas
+        planejadas nele: 20% num mês e 100% no outro dão custos diferentes.
+        Nas demais tarefas, o custo é dividido pelos dias úteis do período (início
+        até o prazo; seg-sex sem feriados do calendário do colaborador) e cada mês
+        fica com a parte dos dias úteis que caem nele. O plano que o Odoo gera
+        sozinho nessas tarefas não conta: ele só divide as horas em partes iguais.
+        Nos dois casos, mês sem dia útil da tarefa não gera linha e o total é o
+        das horas previstas da tarefa. Tarefa sem nenhum dia útil (ex.: só fim de
+        semana) usa os dias corridos, para o custo não sumir.
         A data da linha é o dia 1 do mês; date_start e date_end guardam o pedaço
         do período da tarefa dentro do mês, usado para espalhar o valor por dia.
         Início: planned_date_start, se existir, senão o início do projeto, senão
@@ -211,14 +216,29 @@ class PlanserviceEmployerPlannedLive(models.Model):
                     FROM task_days
                     GROUP BY task_id, employee_id, month_start
                 ),
+                task_plan AS (
+                    -- horas por mês definidas na matriz ou à mão na tarefa
+                    SELECT
+                        hp.task_id,
+                        date_trunc('month', hp.date_from)::date AS month_start,
+                        hp.hours::float AS hours
+                    FROM project_task_hour_plan hp
+                    JOIN project_task t ON t.id = hp.task_id
+                    WHERE t.plan_line_id IS NOT NULL OR t.hour_plan_manual
+                ),
                 task_totals AS (
                     SELECT
-                        task_id,
-                        employee_id,
-                        SUM(days) AS days,
-                        SUM(business_days) AS business_days
-                    FROM task_months
-                    GROUP BY task_id, employee_id
+                        tm.task_id,
+                        tm.employee_id,
+                        SUM(tm.days) AS days,
+                        SUM(tm.business_days) AS business_days,
+                        SUM(tp.hours) FILTER (WHERE tm.business_days > 0)
+                            AS plan_hours
+                    FROM task_months tm
+                    LEFT JOIN task_plan tp
+                        ON tp.task_id = tm.task_id
+                        AND tp.month_start = tm.month_start
+                    GROUP BY tm.task_id, tm.employee_id
                 )
                 SELECT
                     ROW_NUMBER() OVER (
@@ -239,6 +259,8 @@ class PlanserviceEmployerPlannedLive(models.Model):
                         / NULLIF(c.plan_monthly_hours, 0)
                         * c.monthly_cost
                         * CASE
+                            WHEN tt.plan_hours > 0
+                                THEN COALESCE(tp.hours, 0) / tt.plan_hours
                             WHEN tt.business_days > 0
                                 THEN m.business_days::float / tt.business_days
                             ELSE m.days::float / tt.days
@@ -248,6 +270,8 @@ class PlanserviceEmployerPlannedLive(models.Model):
                     ON m.task_id = c.task_id AND m.employee_id = c.employee_id
                 JOIN task_totals tt
                     ON tt.task_id = c.task_id AND tt.employee_id = c.employee_id
+                LEFT JOIN task_plan tp
+                    ON tp.task_id = m.task_id AND tp.month_start = m.month_start
                 WHERE tt.business_days = 0 OR m.business_days > 0
             )
             """,

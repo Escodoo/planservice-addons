@@ -370,6 +370,33 @@ class TestEmployerCost(TransactionCase):
         # inteiro cai nele
         self.assertEqual(len(set(planned_rows.mapped("date"))), 1)
 
+    def test_project_report_one_row_per_employee_and_day(self):
+        """Previsto, realizado e desvio do dia ficam na mesma linha."""
+        ana = self._link_user(self.ana, "ana.row@test.com")
+        project = self.env["project.project"].create(
+            {"name": "Uma linha por dia", "privacy_visibility": "employees"}
+        )
+        # 5 dias úteis: previsto de 10000 = 2000 por dia
+        self._dated_task(project, 160.0, ana, date(2026, 11, 9), date(2026, 11, 13))
+        # dois lançamentos no mesmo dia (20 dias úteis no mês) e um fora do plano
+        self._line(project, self.ana, date(2026, 11, 10), 4.0)
+        self._line(project, self.ana, date(2026, 11, 10), 2.0)
+        self._line(project, self.ana, date(2026, 11, 16), 8.0)
+        self.env.flush_all()
+        rows = self._project_rows(project)
+        self.assertEqual(len(rows), 6, "5 dias do plano e 1 só com realizado")
+        values = {
+            row.date.day: (
+                round(row.planned_cost, 2),
+                round(row.real_cost, 2),
+                round(row.cost_deviation, 2),
+            )
+            for row in rows
+        }
+        self.assertEqual(values[9], (2000.0, 0.0, 2000.0))
+        self.assertEqual(values[10], (2000.0, 375.0, 1625.0))
+        self.assertEqual(values[16], (0.0, 500.0, -500.0))
+
     def _dated_task(self, project, hours, users, start, end):
         """Tarefa com período de início a prazo (início no projeto e na tarefa)."""
         project.date_start = start
