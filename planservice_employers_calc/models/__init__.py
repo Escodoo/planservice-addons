@@ -10,3 +10,5 @@ from . import res_company
 from . import planservice_employer_cost_version
 
 from . import planservice_employer_planned_cost
+
+from . import planservice_employer_indirect_cost

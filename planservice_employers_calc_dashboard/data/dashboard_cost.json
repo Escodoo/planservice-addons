@@ -108,7 +108,7 @@
           "aggregation": "sum",
           "measure_field_id": "real_cost",
           "measures": ["planned_cost", "real_cost"],
-          "group_by_field_id": "employee_id",
+          "group_by_field_id": "team_label",
           "chart_sort": "value_desc",
           "record_limit": 10,
           "layout": {
