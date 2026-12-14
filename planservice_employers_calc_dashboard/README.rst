@@ -55,8 +55,9 @@ Usage
 - O filtro de período vale para todos os itens, inclusive o custo
   previsto, que é distribuído pelos meses das tarefas.
 - A **Curva S: previsto x realizado acumulado** soma o custo mês a mês.
-  A distância entre as duas linhas é o desvio acumulado. Com filtro de
-  período, a soma começa no primeiro mês do período.
+  A distância entre as duas linhas é o desvio acumulado, e a linha do
+  realizado termina no mês atual. Com filtro de período, a soma começa
+  no primeiro mês do período.
 
 Known issues / Roadmap
 ======================
