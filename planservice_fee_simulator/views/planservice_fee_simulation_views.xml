@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_planservice_fee_simulation_list" model="ir.ui.view">
+        <field name="name">planservice.fee.simulation.list</field>
+        <field name="model">planservice.fee.simulation</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="below_min_factor">
+                <field name="name" />
+                <field name="revision" />
+                <field name="date" />
+                <field name="partner_id" />
+                <field name="subject" optional="show" />
+                <field name="price_table_id" optional="hide" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="total_hh" sum="Total" optional="show" />
+                <field name="target_total" sum="Total" optional="show" />
+                <field name="amount_total" sum="Total" />
+                <field name="factor" />
+                <field name="below_min_factor" column_invisible="1" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_planservice_fee_simulation_form" model="ir.ui.view">
+        <field name="name">planservice.fee.simulation.form</field>
+        <field name="model">planservice.fee.simulation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_add_all_roles"
+                        type="object"
+                        string="Add all roles"
+                        help="Add every role of the price table to each item, without man-hours."
+                    />
+                    <button
+                        name="action_remove_empty_roles"
+                        type="object"
+                        string="Remove roles without man-hours"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_view_role_summary"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-users"
+                        >
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Roles summary</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" placeholder="e.g. 26CT136C" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="revision" />
+                            <field name="date" />
+                            <field name="partner_id" />
+                            <field name="subject" />
+                        </group>
+                        <group>
+                            <field name="price_table_id" />
+                            <field name="min_factor" />
+                            <field name="currency_id" invisible="1" />
+                        </group>
+                    </group>
+                    <group name="totals" string="Totals">
+                        <group>
+                            <field name="total_hh" />
+                            <field name="target_total" />
+                        </group>
+                        <group>
+                            <field name="amount_total" />
+                            <field
+                                name="factor"
+                                decoration-danger="below_min_factor"
+                                decoration-success="not below_min_factor and factor"
+                            />
+                            <field name="below_min_factor" invisible="1" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="items" string="Items">
+                            <field
+                                name="item_ids"
+                                context="{'default_price_table_id': price_table_id}"
+                            >
+                                <list decoration-danger="below_min_factor">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="code" />
+                                    <field name="name" />
+                                    <field name="kind" optional="hide" />
+                                    <field name="location" optional="show" />
+                                    <field name="quantity" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="total_hh" optional="show" />
+                                    <field
+                                        name="cost_amount"
+                                        optional="hide"
+                                        groups="planservice_fee_simulator.group_fee_simulator_manager"
+                                    />
+                                    <field name="unit_amount" />
+                                    <field name="target_amount" />
+                                    <field name="factor" />
+                                    <field name="amount_total" sum="Total" />
+                                    <field
+                                        name="below_min_factor"
+                                        column_invisible="1"
+                                    />
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field
+                                                name="code"
+                                                placeholder="e.g. ITEM 01"
+                                            />
+                                            <field name="name" />
+                                            <field name="kind" />
+                                            <field name="location" />
+                                        </group>
+                                        <group>
+                                            <field name="quantity" />
+                                            <field name="target_amount" />
+                                            <field
+                                                name="price_table_id"
+                                                invisible="1"
+                                            />
+                                            <field name="currency_id" invisible="1" />
+                                        </group>
+                                    </group>
+                                    <field name="line_ids">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle" />
+                                            <field
+                                                name="price_line_id"
+                                                domain="[('table_id', '=', parent.price_table_id)]"
+                                                options="{'no_create': True}"
+                                            />
+                                            <field name="sap_code" optional="show" />
+                                            <field name="uom" optional="hide" />
+                                            <field
+                                                name="currency_id"
+                                                column_invisible="1"
+                                            />
+                                            <field name="sale_price" />
+                                            <field name="hh" sum="Total" />
+                                            <field name="amount" sum="Total" />
+                                            <field
+                                                name="cost"
+                                                optional="hide"
+                                                groups="planservice_fee_simulator.group_fee_simulator_manager"
+                                            />
+                                            <field
+                                                name="cost_amount"
+                                                optional="hide"
+                                                sum="Total"
+                                                groups="planservice_fee_simulator.group_fee_simulator_manager"
+                                            />
+                                        </list>
+                                    </field>
+                                    <group>
+                                        <group>
+                                            <field name="total_hh" />
+                                            <field name="unit_amount" />
+                                        </group>
+                                        <group>
+                                            <field name="factor" />
+                                            <field name="amount_total" />
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="view_planservice_fee_simulation_search" model="ir.ui.view">
+        <field name="name">planservice.fee.simulation.search</field>
+        <field name="model">planservice.fee.simulation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="subject" />
+                <field name="price_table_id" />
+                <filter
+                    name="below_min_factor"
+                    string="Below minimum factor"
+                    domain="[('below_min_factor', '=', True)]"
+                />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_partner"
+                        string="Customer"
+                        context="{'group_by': 'partner_id'}"
+                    />
+                    <filter
+                        name="group_table"
+                        string="Price table"
+                        context="{'group_by': 'price_table_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_planservice_fee_simulation" model="ir.actions.act_window">
+        <field name="name">Simulations</field>
+        <field name="res_model">planservice.fee.simulation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a fee simulation</p>
+            <p>
+                Spread the man-hours of each role over the items of the proposal,
+                type the target of each item and see the fees and the factor.
+            </p>
+        </field>
+    </record>
+
+    <!-- Roles summary: the man-hours and fees of all items grouped by role. -->
+    <record id="view_planservice_fee_simulation_line_summary_list" model="ir.ui.view">
+        <field name="name">planservice.fee.simulation.line.summary.list</field>
+        <field name="model">planservice.fee.simulation.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="simulation_id" optional="hide" />
+                <field name="item_id" />
+                <field name="price_line_id" />
+                <field name="sap_code" optional="show" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="sale_price" />
+                <field name="hh_weighted" sum="Total" />
+                <field name="amount_weighted" sum="Total" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_planservice_fee_simulation_line_pivot" model="ir.ui.view">
+        <field name="name">planservice.fee.simulation.line.pivot</field>
+        <field name="model">planservice.fee.simulation.line</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="price_line_id" type="row" />
+                <field name="item_id" type="col" />
+                <field name="hh_weighted" type="measure" />
+                <field name="amount_weighted" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_planservice_fee_simulation_line_search" model="ir.ui.view">
+        <field name="name">planservice.fee.simulation.line.search</field>
+        <field name="model">planservice.fee.simulation.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="simulation_id" />
+                <field name="item_id" />
+                <field name="price_line_id" />
+                <filter
+                    name="with_hh"
+                    string="With man-hours"
+                    domain="[('hh', '!=', 0)]"
+                />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_role"
+                        string="Role"
+                        context="{'group_by': 'price_line_id'}"
+                    />
+                    <filter
+                        name="group_item"
+                        string="Item"
+                        context="{'group_by': 'item_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record
+        id="action_planservice_fee_simulation_line_summary"
+        model="ir.actions.act_window"
+    >
+        <field name="name">Roles summary</field>
+        <field name="res_model">planservice.fee.simulation.line</field>
+        <field name="view_mode">list,pivot</field>
+        <field
+            name="view_ids"
+            eval="[
+                Command.clear(),
+                Command.create({'view_mode': 'list', 'view_id': ref('view_planservice_fee_simulation_line_summary_list')}),
+                Command.create({'view_mode': 'pivot', 'view_id': ref('view_planservice_fee_simulation_line_pivot')}),
+            ]"
+        />
+        <field
+            name="search_view_id"
+            ref="view_planservice_fee_simulation_line_search"
+        />
+        <field
+            name="context"
+        >{'search_default_with_hh': 1, 'search_default_group_role': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <menuitem
+        id="menu_planservice_fee_simulator_root"
+        name="Fee Simulator"
+        groups="group_fee_simulator_user"
+        sequence="60"
+    />
+    <menuitem
+        id="menu_planservice_fee_simulation"
+        name="Simulations"
+        parent="menu_planservice_fee_simulator_root"
+        action="action_planservice_fee_simulation"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_planservice_fee_simulator_config"
+        name="Configuration"
+        parent="menu_planservice_fee_simulator_root"
+        sequence="100"
+    />
+    <menuitem
+        id="menu_planservice_fee_price_table"
+        name="Price tables"
+        parent="menu_planservice_fee_simulator_config"
+        action="action_planservice_fee_price_table"
+        sequence="10"
+    />
+</odoo>

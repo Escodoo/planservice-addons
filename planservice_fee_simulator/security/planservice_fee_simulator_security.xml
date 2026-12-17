@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="module_category_fee_simulator" model="ir.module.category">
+        <field name="name">Fee Simulator</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="group_fee_simulator_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="module_category_fee_simulator" />
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]" />
+    </record>
+
+    <record id="group_fee_simulator_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_category_fee_simulator" />
+        <field
+            name="implied_ids"
+            eval="[Command.link(ref('group_fee_simulator_user'))]"
+        />
+        <field
+            name="users"
+            eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"
+        />
+    </record>
+</odoo>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_planservice_fee_price_table_list" model="ir.ui.view">
+        <field name="name">planservice.fee.price.table.list</field>
+        <field name="model">planservice.fee.price.table</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="contract_code" />
+                <field name="cost_factor" />
+                <field name="min_factor" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_planservice_fee_price_table_form" model="ir.ui.view">
+        <field name="name">planservice.fee.price.table.form</field>
+        <field name="model">planservice.fee.price.table</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field
+                                name="name"
+                                placeholder="e.g. Nestlé C001 - Contract 2024"
+                            />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" />
+                            <field name="contract_code" />
+                            <field
+                                name="currency_id"
+                                groups="base.group_multi_currency"
+                            />
+                        </group>
+                        <group>
+                            <field name="cost_factor" />
+                            <field name="min_factor" />
+                            <field name="active" invisible="1" />
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle" />
+                            <field name="item_code" />
+                            <field name="sap_code" />
+                            <field name="name" />
+                            <field name="uom" />
+                            <field name="currency_id" column_invisible="1" />
+                            <field name="sale_price" />
+                            <field name="base_cost" />
+                            <field name="cost" />
+                            <field name="markup" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_planservice_fee_price_table_search" model="ir.ui.view">
+        <field name="name">planservice.fee.price.table.search</field>
+        <field name="model">planservice.fee.price.table</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="contract_code" />
+                <filter
+                    name="archived"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_planservice_fee_price_table" model="ir.actions.act_window">
+        <field name="name">Price tables</field>
+        <field name="res_model">planservice.fee.price.table</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a price table</p>
+            <p>
+                A price table holds the roles of a contract, with the price and
+                the internal cost of each man-hour.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,793 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* planservice_fee_simulator
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 18:38+0000\n"
+"PO-Revision-Date: 2026-12-11 18:38+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language: pt_BR\n"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_form
+msgid "<span class=\"o_stat_text\">Roles summary</span>"
+msgstr "<span class=\"o_stat_text\">Resumo por função</span>"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.actions.act_window,help:planservice_fee_simulator.action_planservice_fee_price_table
+msgid ""
+"A price table holds the roles of a contract, with the price and\n"
+"                the internal cost of each man-hour."
+msgstr ""
+"Uma tabela de preços reúne as funções de um contrato, com o preço e\n"
+"                o custo interno de cada HH."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__message_needaction
+msgid "Action Needed"
+msgstr "Ação necessária"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__active
+msgid "Active"
+msgstr "Ativo"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__activity_ids
+msgid "Activities"
+msgstr "Atividades"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoração de atividade de exceção"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__activity_state
+msgid "Activity State"
+msgstr "Status da atividade"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ícone do tipo de atividade"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_form
+msgid "Add all roles"
+msgstr "Adicionar todas as funções"
+
+#. module: planservice_fee_simulator
+#. odoo-python
+#: code:addons/planservice_fee_simulator/models/planservice_fee_simulation.py:0
+msgid "Add an item before adding the roles."
+msgstr "Adicione um item antes de adicionar as funções."
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_form
+msgid "Add every role of the price table to each item, without man-hours."
+msgstr "Adiciona a cada item todas as funções da tabela de preços, sem HH."
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_price_table_form
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_price_table_search
+msgid "Archived"
+msgstr "Arquivado"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__message_attachment_count
+msgid "Attachment Count"
+msgstr "Contagem de anexos"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__base_cost
+msgid "Base Cost"
+msgstr "Custo base"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_price_table_line__cost
+msgid "Base cost times the cost factor of the table."
+msgstr "Custo base multiplicado pelo fator de custo da tabela."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__below_min_factor
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__below_min_factor
+msgid "Below Min Factor"
+msgstr "Abaixo do fator mínimo"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_search
+msgid "Below minimum factor"
+msgstr "Abaixo do fator mínimo"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields.selection,name:planservice_fee_simulator.selection__planservice_fee_simulation_item__kind__cqe
+msgid "CQE - Execution quality control"
+msgstr "CQE - Controle de qualidade de execução"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields.selection,name:planservice_fee_simulator.selection__planservice_fee_simulation_item__kind__cqp
+msgid "CQP - Project quality control"
+msgstr "CQP - Controle de qualidade de projeto"
+
+#. module: planservice_fee_simulator
+#: model:ir.ui.menu,name:planservice_fee_simulator.menu_planservice_fee_simulator_config
+msgid "Configuration"
+msgstr "Configuração"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__contract_code
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_price_table__contract_code
+msgid "Contract code, e.g. C001."
+msgstr "Código do contrato, ex.: C001."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_price_table_line__sale_price
+msgid "Contract price of one man-hour of this role."
+msgstr "Preço contratual de um HH desta função."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__cost_amount
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__cost_amount
+msgid "Cost"
+msgstr "Custo"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__cost_factor
+msgid "Cost Factor"
+msgstr "Fator de custo"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.actions.act_window,help:planservice_fee_simulator.action_planservice_fee_simulation
+msgid "Create a fee simulation"
+msgstr "Crie uma simulação de honorários"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.actions.act_window,help:planservice_fee_simulator.action_planservice_fee_price_table
+msgid "Create a price table"
+msgstr "Crie uma tabela de preços"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__create_uid
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__create_uid
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__create_uid
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__create_uid
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__create_date
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__create_date
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__create_date
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__create_date
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__currency_id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__currency_id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__currency_id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__currency_id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__currency_id
+msgid "Currency"
+msgstr "Moeda"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__partner_id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__partner_id
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_search
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__date
+msgid "Date"
+msgstr "Data"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__name
+msgid "Description"
+msgstr "Descrição"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__display_name
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__display_name
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__display_name
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__display_name
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_price_table_line__item_code
+msgid "E.g. 1.2."
+msgstr "Ex.: 1.2."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_item__name
+msgid "E.g. CQP / verification of the column removal."
+msgstr "Ex.: CQP / verificação da remoção de pilares."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__subject
+msgid "E.g. CQPE Kaldi 2 - column removal."
+msgstr "Ex.: CQPE Kaldi 2 - remoção de pilares."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_price_table_line__name
+msgid "E.g. Coordination - Project Coordinator."
+msgstr "Ex.: Coordenação - Coordenador de Projetos."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_item__code
+msgid "E.g. ITEM 01."
+msgstr "Ex.: ITEM 01."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_price_table__name
+msgid "E.g. Nestlé C001 - Contract 2024."
+msgstr "Ex.: Nestlé C001 - Contrato 2024."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__factor
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__factor
+msgid "Factor"
+msgstr "Fator"
+
+#. module: planservice_fee_simulator
+#: model:ir.module.category,name:planservice_fee_simulator.module_category_fee_simulator
+#: model:ir.ui.menu,name:planservice_fee_simulator.menu_planservice_fee_simulator_root
+msgid "Fee Simulator"
+msgstr "Simulador de honorários"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__amount_total
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__amount
+msgid "Fees"
+msgstr "Honorários"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__unit_amount
+msgid "Fees per unit"
+msgstr "Honorários por unidade"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_item__factor
+msgid "Fees per unit divided by the target."
+msgstr "Honorários por unidade divididos pelo Target."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_item__amount_total
+msgid "Fees per unit times the quantity."
+msgstr "Honorários por unidade multiplicados pela quantidade."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_line__amount_weighted
+msgid "Fees times the quantity of the item."
+msgstr "Honorários multiplicados pela quantidade do item."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Parceiros)"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ícone do Font Awesome, ex.: fa-tasks"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_line_search
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__has_message
+msgid "Has Message"
+msgstr "Tem mensagem"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_item__quantity
+msgid "How many times the item is done, e.g. 2 inspection visits."
+msgstr "Quantas vezes o item é feito, ex.: 2 visitas de inspeção."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__activity_exception_icon
+msgid "Icon"
+msgstr "Ícone"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ícone para indicar uma atividade de exceção."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Se marcado, novas mensagens precisam da sua atenção."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Se marcado, algumas mensagens têm erro de entrega."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_price_table_line__base_cost
+msgid "Internal cost of one man-hour, before the cost factor."
+msgstr "Custo interno de um HH, antes do fator de custo."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_item__cost_amount
+msgid "Internal cost of one unit of the item."
+msgstr "Custo interno de uma unidade do item."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__message_is_follower
+msgid "Is Follower"
+msgstr "É seguidor"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__item_code
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__code
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__item_id
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_line_search
+msgid "Item"
+msgstr "Item"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__item_ids
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_form
+msgid "Items"
+msgstr "Itens"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__min_factor
+msgid "Items whose factor is below this value are highlighted."
+msgstr "Os itens com fator abaixo deste valor ficam destacados."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__write_uid
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__write_uid
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__write_uid
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__write_uid
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__write_date
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__write_date
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__write_date
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__write_date
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__location
+msgid "Location"
+msgstr "Local"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_price_table__min_factor
+msgid ""
+"Lowest acceptable ratio between fees and target. New simulations start with "
+"this value."
+msgstr "Menor relação aceitável entre honorários e Target. As novas simulações começam com este valor."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__cost
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__cost
+msgid "Man-hour cost"
+msgstr "Custo do HH"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__total_hh
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__hh
+msgid "Man-hours"
+msgstr "HH"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__total_hh
+msgid "Man-hours of all items, times the quantity of each item."
+msgstr "HH de todos os itens, multiplicadas pela quantidade de cada item."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_item__total_hh
+msgid "Man-hours of one unit of the item."
+msgstr "HH de uma unidade do item."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_line__hh_weighted
+msgid "Man-hours times the quantity of the item."
+msgstr "HH multiplicadas pela quantidade do item."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_line__amount
+msgid "Man-hours times the unit price, for one unit of the item."
+msgstr "HH multiplicadas pelo valor unitário, para uma unidade do item."
+
+#. module: planservice_fee_simulator
+#: model:res.groups,name:planservice_fee_simulator.group_fee_simulator_manager
+msgid "Manager"
+msgstr "Gerente"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__markup
+msgid "Markup"
+msgstr "Multiplicador"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__message_has_error
+msgid "Message Delivery error"
+msgstr "Erro na entrega da mensagem"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__message_ids
+msgid "Messages"
+msgstr "Mensagens"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__min_factor
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__min_factor
+msgid "Minimum factor"
+msgstr "Fator mínimo"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_price_table__cost_factor
+msgid "Multiplies the base cost of each role to give its man-hour cost."
+msgstr "Multiplica o custo base de cada função para dar o custo do HH."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Prazo da minha atividade"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Prazo da próxima atividade"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumo da próxima atividade"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo da próxima atividade"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__name
+msgid "Number"
+msgstr "Número"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de ações"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de erros"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensagens que exigem ação"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensagens com erro de entrega"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields.selection,name:planservice_fee_simulator.selection__planservice_fee_simulation_item__location__office
+msgid "Office"
+msgstr "Escritório"
+
+#. module: planservice_fee_simulator
+#: model:ir.model,name:planservice_fee_simulator.model_planservice_fee_price_table
+msgid "Planservice Fee Price Table"
+msgstr "Tabela de preços de honorários Planservice"
+
+#. module: planservice_fee_simulator
+#: model:ir.model,name:planservice_fee_simulator.model_planservice_fee_price_table_line
+msgid "Planservice Fee Price Table Role"
+msgstr "Função da tabela de preços Planservice"
+
+#. module: planservice_fee_simulator
+#: model:ir.model,name:planservice_fee_simulator.model_planservice_fee_simulation
+msgid "Planservice Fee Simulation"
+msgstr "Simulação de honorários Planservice"
+
+#. module: planservice_fee_simulator
+#: model:ir.model,name:planservice_fee_simulator.model_planservice_fee_simulation_item
+msgid "Planservice Fee Simulation Item"
+msgstr "Item da simulação de honorários Planservice"
+
+#. module: planservice_fee_simulator
+#: model:ir.model,name:planservice_fee_simulator.model_planservice_fee_simulation_line
+msgid "Planservice Fee Simulation Role"
+msgstr "Função da simulação de honorários Planservice"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__table_id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__price_table_id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__price_table_id
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_search
+msgid "Price table"
+msgstr "Tabela de preços"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_item__price_table_id
+msgid "Price table of the simulation. Limits the roles of the item."
+msgstr "Tabela de preços da simulação. Limita as funções do item."
+
+#. module: planservice_fee_simulator
+#: model:ir.actions.act_window,name:planservice_fee_simulator.action_planservice_fee_price_table
+#: model:ir.ui.menu,name:planservice_fee_simulator.menu_planservice_fee_price_table
+msgid "Price tables"
+msgstr "Tabelas de preços"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__name
+msgid "Proposal code, e.g. 26CT136C."
+msgstr "Código da proposta, ex.: 26CT136C."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__quantity
+msgid "Quantity"
+msgstr "Quantidade"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_form
+msgid "Remove roles without man-hours"
+msgstr "Remover funções sem HH"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__activity_user_id
+msgid "Responsible User"
+msgstr "Usuário responsável"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__revision
+msgid "Revision"
+msgstr "Revisão"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__name
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__price_line_id
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_line_search
+msgid "Role"
+msgstr "Função"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table__line_ids
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__line_ids
+msgid "Roles"
+msgstr "Funções"
+
+#. module: planservice_fee_simulator
+#. odoo-python
+#: code:addons/planservice_fee_simulator/models/planservice_fee_simulation.py:0
+msgid "Roles - %(simulation)s"
+msgstr "Funções - %(simulation)s"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__line_ids
+msgid "Roles of the items"
+msgstr "Funções dos itens"
+
+#. module: planservice_fee_simulator
+#: model:ir.actions.act_window,name:planservice_fee_simulator.action_planservice_fee_simulation_line_summary
+msgid "Roles summary"
+msgstr "Resumo por função"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__sap_code
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__sap_code
+msgid "SAP code"
+msgstr "Código SAP"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__sequence
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__sequence
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__sequence
+msgid "Sequence"
+msgstr "Sequência"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__simulation_id
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__simulation_id
+msgid "Simulation"
+msgstr "Simulação"
+
+#. module: planservice_fee_simulator
+#: model:ir.actions.act_window,name:planservice_fee_simulator.action_planservice_fee_simulation
+#: model:ir.ui.menu,name:planservice_fee_simulator.menu_planservice_fee_simulation
+msgid "Simulations"
+msgstr "Simulações"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields.selection,name:planservice_fee_simulator.selection__planservice_fee_simulation_item__location__site
+msgid "Site"
+msgstr "Obra"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.actions.act_window,help:planservice_fee_simulator.action_planservice_fee_simulation
+msgid ""
+"Spread the man-hours of each role over the items of the proposal,\n"
+"                type the target of each item and see the fees and the factor."
+msgstr ""
+"Distribua as HH de cada função pelos itens da proposta,\n"
+"                digite o Target de cada item e veja os honorários e o fator."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status baseado nas atividades\n"
+"Atrasada: a data de vencimento já passou\n"
+"Hoje: a atividade é para hoje\n"
+"Planejada: atividades futuras."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__subject
+msgid "Subject"
+msgstr "Assunto"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__target_amount
+msgid "Target"
+msgstr "Target"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation_item__target_amount
+msgid ""
+"Target of one unit of the item, typed in. The factor compares the fees with "
+"it."
+msgstr "Target de uma unidade do item, digitado. O fator compara os honorários com ele."
+
+#. module: planservice_fee_simulator
+#. odoo-python
+#: code:addons/planservice_fee_simulator/models/planservice_fee_simulation_line.py:0
+msgid ""
+"The role %(role)s is not in the price table %(table)s of the simulation."
+msgstr "A função %(role)s não está na tabela de preços %(table)s da simulação."
+
+#. module: planservice_fee_simulator
+#. odoo-python
+#: code:addons/planservice_fee_simulator/models/planservice_fee_simulation.py:0
+msgid ""
+"The simulation has roles from the price table %(table)s. Remove them before "
+"changing the table."
+msgstr "A simulação tem funções da tabela de preços %(table)s. Remova-as antes de trocar a tabela."
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_form
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_line_summary_list
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_list
+msgid "Total"
+msgstr "Total"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__amount_total
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__amount_weighted
+msgid "Total fees"
+msgstr "Total de honorários"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__factor
+msgid "Total fees divided by the total target."
+msgstr "Total de honorários dividido pelo Target total."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__total_hh
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__total_hh_weighted
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__hh_weighted
+msgid "Total man-hours"
+msgstr "Total de HH"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation__target_total
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__target_total
+msgid "Total target"
+msgstr "Target total"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_form
+msgid "Totals"
+msgstr "Totais"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_item__kind
+msgid "Type"
+msgstr "Tipo"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_simulation__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo da atividade de exceção no registro."
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__uom
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__uom
+msgid "Unit"
+msgstr "Unidade"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_price_table_line__sale_price
+#: model:ir.model.fields,field_description:planservice_fee_simulator.field_planservice_fee_simulation_line__sale_price
+msgid "Unit price"
+msgstr "Valor unitário"
+
+#. module: planservice_fee_simulator
+#: model:ir.model.fields,help:planservice_fee_simulator.field_planservice_fee_price_table_line__markup
+msgid "Unit price divided by the man-hour cost."
+msgstr "Valor unitário dividido pelo custo do HH."
+
+#. module: planservice_fee_simulator
+#: model:res.groups,name:planservice_fee_simulator.group_fee_simulator_user
+msgid "User"
+msgstr "Usuário"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_line_search
+msgid "With man-hours"
+msgstr "Com HH"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_form
+msgid "e.g. 26CT136C"
+msgstr "ex.: 26CT136C"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_simulation_form
+msgid "e.g. ITEM 01"
+msgstr "ex.: ITEM 01"
+
+#. module: planservice_fee_simulator
+#: model_terms:ir.ui.view,arch_db:planservice_fee_simulator.view_planservice_fee_price_table_form
+msgid "e.g. Nestlé C001 - Contract 2024"
+msgstr "ex.: Nestlé C001 - Contrato 2024"
